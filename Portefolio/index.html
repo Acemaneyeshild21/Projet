@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - RAMIANDRISOA</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f4f4f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    
+
+    nav {
+      margin-top: 1rem;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    section {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      color: #203a43;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .image-row {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .image-row img {
+      height: 200px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .image-row img:hover {
+      transform: scale(1.05);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+
+    .timeline {
+      border-left: 4px solid #203a43;
+      padding-left: 20px;
+      margin-top: 1rem;
+    }
+
+    .timeline-entry {
+      margin-bottom: 1rem;
+    }
+
+    .timeline-entry h4 {
+      color: #203a43;
+      margin-bottom: 0.3rem;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #203a43;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media screen and (max-width: 768px) {
+      .image-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .image-row img {
+        width: 90%;
+        height: auto;
+      }
+    }
+    
+    .cv-trigger {
+      cursor: pointer;
+      display: inline-block;
+      background: #203a43;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .cv-trigger:hover {
+      background: #2c5364;
+    }
+
+    .cv-popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .cv-popup img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .cv-popup.close-area {
+      cursor: pointer;
+    }
+
+    .btn-container {
+    text-align: center; /* Centrer le bouton si besoin */
+    margin: 20px 0; /* Espacement autour du bouton */
+}
+
+.btn-project {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #45a098; /* Couleur verte (modifiable)#45a098 */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+/* Effet au survol */
+.btn-project:hover {
+    background-color: #ff5733;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Effet au clic */
+.btn-project:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Version mobile (responsive) */
+@media (max-width: 768px) {
+    .btn-project {
+        padding: 10px 20px;
+        font-size: 14px;
+        width: 100%; /* Pleine largeur sur mobile */
+    }
+}
+.profile-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-img-container {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, #ffd700, #203a43);
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgb(57, 110, 131);
+}
+
+.profile-img-container:hover {
+  transform: scale(1.05);
+}
+/* Style moderne et premium */
+.modern-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.profile-frame {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(145deg, #ffd700, #203a43, #0f2027);
+  box-shadow: 
+    0 4px 15px rgba(0,0,0,0.2),
+    inset 0 0 10px rgba(255,255,255,0.3);
+  position: relative;
+  z-index: 1;
+  margin-bottom: -50px; /* Superposition partielle avec le texte */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-frame:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 
+    0 8px 25px rgba(0,0,0,0.3),
+    inset 0 0 15px rgba(255,255,255,0.4);
+}
+
+.modern-profile-pic {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgb(47, 97, 138);
+  display: block;
+}
+
+.profile-text {
+  background: #2c5364(241, 239, 239, 0.9);
+  padding: 60px 30px 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 0;
+}
+
+.subtitle {
+  color: #2c5364;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Animation au scroll */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-frame {
+    width: 80px;
+    height: 80px;
+    margin-bottom: -40px;
+  }
+  
+  .profile-text {
+    padding: 50px 20px 25px;
+  }
+}
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('section');
+      const options = { threshold: 0.1 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, options);
+      sections.forEach(section => observer.observe(section));
+
+      // CV popup
+      const trigger = document.getElementById('cv-trigger');
+      const popup = document.getElementById('cv-popup');
+
+      trigger.addEventListener('click', () => {
+        popup.style.display = 'flex';
+      });
+
+      popup.addEventListener('click', () => {
+        popup.style.display = 'none';
+      });
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('section');
+      const options = { threshold: 0.1 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, options);
+      sections.forEach(section => observer.observe(section));
+    });
+  </script>
+</head>
+<body>
+
+  <header>
+    <div class="modern-profile">
+      <div class="profile-frame">
+        <img src="IMAGES/dani picture.jpg" alt="Photo de RAMIANDRISOA" class="modern-profile-pic">
+      </div>
+      <div class="profile-text">
+        <h1 id="typed-text"></h1>
+        <p class="subtitle">Étudiant en Service Informatique aux Organisations</p>
+      </div>
+    </div>
+    <nav>
+      <!-- Vos liens de navigation -->
+    </nav>
+  </header>
+  <section id="about">
+    <h2>À propos de moi</h2>
+    <p>Actuellement étudiant en informatique aux organisations, je me spécialise dans l'analyse et la conception de systèmes d'information. Je m'intéresse particulièrement à la modélisation des données avec la méthode Merise, ainsi qu'au développement web, du front-end au back-end.</p>
+    <div class="timeline">
+      <div class="timeline-entry">
+        <h4>2025 - Aujourd'hui</h4>
+        <p>Étudiant à l'université MCCI Mauritius :Service Informatique aux Organisations</p>
+        <p>Projet Supercar : site web complet avec base de données et partie administration</p>
+      </div>
+
+      <div class="timeline-entry">
+        <h4>2021-2023</h4>
+        <p>Étudiant à l'université ISSEG Madagascar: Première année en science de l'environnement</p>
+      </div>
+  </section>
+
+  
+
+  <section id="projects">
+    <h2>Mes Projets</h2>
+    <div class="project-card">
+      <h3>Supercar</h3>
+      <div class="image-row">
+        <a href="#img1"><img src="IMAGES/images supercar1.jpg.png" alt="Capture 1"></a>
+        <a href="#img2"><img src="IMAGES/images supercar2.jpg.png" alt="Capture 2"></a>
+        <a href="#img3"><img src="IMAGES/images supercar3.jpg.png" alt="Capture 3"></a>
+      </div>
+      <p>Site de vente de voitures de luxe et tout terrain avec une interface responsive, une base de données et un panneau d'administration.</p>
+      <p><strong>Technos :</strong> HTML, CSS, PHP, MySQL, WampServer</p>
+      <div class="btn-container">
+        <a href="http://localhost/client/" class="btn-project" target="_blank" rel="noopener noreferrer">
+            Voir le projet
+        </a>
+    </div>
+    <div id="img1" class="lightbox">
+      <a href="#projects"><img src="IMAGES/images supercar1.jpg.png" alt="Zoom 1"></a>
+    </div>
+    <div id="img2" class="lightbox">
+      <a href="#projects"><img src="IMAGES/images supercar2.jpg.png" alt="Zoom 2"></a>
+    </div>
+    <div id="img3" class="lightbox">
+      <a href="#projects"><img src="IMAGES/images supercar3.jpg.png" alt="Zoom 3"></a>
+    </div>
+
+    <div class="project-card">
+      <h3>Base de données d'une bibliothèque</h3>
+      <p>Analyse Merise complète (MCD, MLD), avec implémentation en MySQL.</p>
+    </div>
+
+    <div class="project-card">
+      <h3>Pharmagest</h3>
+      <p>Projet réalisé avec Postgres et modélisé avec StarUML.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Compétences</h2>
+    <ul>
+      <li>HTML / CSS / JavaScript</li>
+      <li>PHP / MySQL avec WampServer</li>
+      <li>Merise : MCD, MLD, MPD</li>
+      <li>Visual Studio Code</li>
+      <li>PostgreSQL, StarUML</li>
+    </ul>
+  </section>
+
+  <section id="cv" class="cv-viewer">
+    <h2>Mon CV</h2>
+    <a href="CVhtml" target="_blank" class="cv-trigger">Voir mon CV</a>
+  </section>
+  
+  
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email : <a href="mailto:ramiandrisoadaniel@gmail.com">ramiandrisoadaniel@gmail.com</a></p>
+    <p>LinkedIn : <a href="https://www.linkedin.com" target="_blank">Ton profil</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 RAMIANDRISOA Maminjanahary Tianantso Daniel</p>
+  </footer>
+
+  <script>
+    const text = "Bonjour, je suis RAMIANDRISOA Maminjanahary Tianantso Daniel";
+    const typedText = document.getElementById("typed-text");
+    let i = 0;
+
+    function typeEffect() {
+      if (i < text.length) {
+        typedText.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 50);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", typeEffect);
+  </script>
+</body>
+</html>
